@@ -1,19 +1,13 @@
-import CategoryForm from "../../components/Form";
+import { EditPageProps } from "@/type/table-type";
+import CategoryBrandForm from "../../../components/CategoryBrandForm";
 
-interface EditCategoryPageProps {
-  params: Promise<{ id: string }> | { id: string }; // Compatible with Next.js 14/15/16 variations
-}
-
-export default async function EditCategoryPage({
-  params,
-}: EditCategoryPageProps) {
-  // Resolve params if async (standard in modern Next.js versions)
+export default async function EditCategoryPage({ params }: EditPageProps) {
   const resolvedParams = await params;
   const id = resolvedParams.id;
 
   return (
-    <div className="container mx-auto py-6">
-      <CategoryForm id={id} />
+    <div className="flex-1 bg-white min-h-screen p-6 rounded-xl m-4 space-y-6">
+      <CategoryBrandForm type="categories" id={id} />
     </div>
   );
 }

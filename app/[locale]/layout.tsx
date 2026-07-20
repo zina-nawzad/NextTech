@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Configure Roboto. We include regular, medium, and bold weights.
+const roboto = Roboto({
+  variable: "--font-sans", // Maps directly to Tailwind's var(--font-sans)
   subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -31,10 +33,10 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${roboto.variable} ${geistMono.variable} h-full antialiased`}
     >
       <NextIntlClientProvider messages={messages}>
-        <body className="min-h-full flex flex-col ">{children}</body>
+        <body className="min-h-full flex flex-col">{children}</body>
       </NextIntlClientProvider>
     </html>
   );

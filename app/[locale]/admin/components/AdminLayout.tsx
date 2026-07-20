@@ -1,14 +1,16 @@
 "use client";
-import Sidebar from "./Sidebar";
-import Header from "./Header";
+import { AppSidebar } from "@/components/app-sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <main className="flex">
-      <Sidebar />
+      <SidebarProvider>
+        <AppSidebar />
+      </SidebarProvider>
+
       <section className="flex-1 flex flex-col">
-        <Header />
-        <section className="flex-1 bg-gray-100 min-h-screen">
+        <section className="flex-1 bg-background min-h-screen">
           {children}
         </section>
       </section>

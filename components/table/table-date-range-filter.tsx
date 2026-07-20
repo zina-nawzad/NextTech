@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Table } from "@tanstack/react-table";
 import { CalendarDays, X, ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -20,11 +19,7 @@ import {
   startOfMonth,
   endOfMonth,
 } from "date-fns";
-
-interface TableDateRangeFilterProps<TData> {
-  table: Table<TData>;
-  columnId: string;
-}
+import { TableDateRangeFilterProps } from "@/type/table-type";
 
 export function TableDateRangeFilter<TData>({
   table,
@@ -131,11 +126,10 @@ export function TableDateRangeFilter<TData>({
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          className="flex items-center justify-between gap-2 relative h-9 px-3 bg-gray-50 text-gray-700 font-medium cursor-pointer"
+          className="flex items-center justify-between gap-2 relative cursor-pointer"
         >
-          <CalendarDays className="h-4 w-4" />
-          <span className="text-sm">{activeLabel}</span>
-
+          <CalendarDays className="w-3! h-3!" />
+          <span className="text-xs!">{activeLabel}</span>
           <ChevronDown className="h-3 w-3 opacity-70" />
         </Button>
       </DropdownMenuTrigger>
@@ -150,7 +144,7 @@ export function TableDateRangeFilter<TData>({
               <Button
                 key={preset.value}
                 variant={
-                  selectedPreset === preset.value ? "default" : "outline"
+                  selectedPreset === preset.value ? "default" : "secondary"
                 }
                 size="sm"
                 className="flex-1 text-xs font-medium cursor-pointer"

@@ -698,6 +698,7 @@ function FileUploadDropzone(props: FileUploadDropzoneProps) {
   const store = useStoreContext(DROPZONE_NAME);
   const dragOver = useStore((state) => state.dragOver);
   const invalid = useStore((state) => state.invalid);
+  const { inputRef } = context;
 
   const propsRef = useAsRef({
     onClick: onClickProp,
@@ -773,6 +774,71 @@ function FileUploadDropzone(props: FileUploadDropzoneProps) {
     [store, propsRef],
   );
 
+  // const onDrop = React.useCallback(
+  //   (event: React.DragEvent<HTMLDivElement>) => {
+  //     propsRef.current.onDrop?.(event);
+
+  //     if (event.defaultPrevented) return;
+
+  //     event.preventDefault();
+  //     store.dispatch({ type: "SET_DRAG_OVER", dragOver: false });
+
+  //     const files = Array.from(event.dataTransfer.files);
+  //     const inputElement = context.inputRef.current;
+  //     if (!inputElement) return;
+
+  //     const dataTransfer = new DataTransfer();
+  //     for (const file of files) {
+  //       dataTransfer.items.add(file);
+  //     }
+
+  //     inputElement.files = dataTransfer.files;
+  //     inputElement.dispatchEvent(new Event("change", { bubbles: true }));
+  //   },
+  //   [store, context.inputRef, propsRef],
+  // );
+
+  // const onPaste = React.useCallback(
+  //   (event: React.ClipboardEvent<HTMLDivElement>) => {
+  //     propsRef.current.onPaste?.(event);
+
+  //     if (event.defaultPrevented) return;
+
+  //     event.preventDefault();
+  //     store.dispatch({ type: "SET_DRAG_OVER", dragOver: false });
+
+  //     const items = event.clipboardData?.items;
+  //     if (!items) return;
+
+  //     const files: File[] = [];
+  //     for (let i = 0; i < items.length; i++) {
+  //       const item = items[i];
+  //       if (item?.kind === "file") {
+  //         const file = item.getAsFile();
+  //         if (file) {
+  //           files.push(file);
+  //         }
+  //       }
+  //     }
+
+  //     if (files.length === 0) return;
+
+  //     const inputElement = context.inputRef.current;
+  //     if (!inputElement) return;
+
+  //     const dataTransfer = new DataTransfer();
+  //     for (const file of files) {
+  //       dataTransfer.items.add(file);
+  //     }
+
+  //     inputElement.files = dataTransfer.files;
+  //     inputElement.dispatchEvent(new Event("change", { bubbles: true }));
+  //   },
+  //   [store, context.inputRef, propsRef],
+  // );
+
+  // 1. Destructure inputRef out of context up here
+
   const onDrop = React.useCallback(
     (event: React.DragEvent<HTMLDivElement>) => {
       propsRef.current.onDrop?.(event);
@@ -783,7 +849,9 @@ function FileUploadDropzone(props: FileUploadDropzoneProps) {
       store.dispatch({ type: "SET_DRAG_OVER", dragOver: false });
 
       const files = Array.from(event.dataTransfer.files);
-      const inputElement = context.inputRef.current;
+
+      // 2. Use the destructured inputRef
+      const inputElement = inputRef.current;
       if (!inputElement) return;
 
       const dataTransfer = new DataTransfer();
@@ -794,7 +862,8 @@ function FileUploadDropzone(props: FileUploadDropzoneProps) {
       inputElement.files = dataTransfer.files;
       inputElement.dispatchEvent(new Event("change", { bubbles: true }));
     },
-    [store, context.inputRef, propsRef],
+    // 3. Keep the dependency clean (refs don't strictly need to be here, but this is safe)
+    [store, inputRef, propsRef],
   );
 
   const onPaste = React.useCallback(
@@ -822,7 +891,8 @@ function FileUploadDropzone(props: FileUploadDropzoneProps) {
 
       if (files.length === 0) return;
 
-      const inputElement = context.inputRef.current;
+      // 4. Use the destructured inputRef here too
+      const inputElement = inputRef.current;
       if (!inputElement) return;
 
       const dataTransfer = new DataTransfer();
@@ -833,7 +903,7 @@ function FileUploadDropzone(props: FileUploadDropzoneProps) {
       inputElement.files = dataTransfer.files;
       inputElement.dispatchEvent(new Event("change", { bubbles: true }));
     },
-    [store, context.inputRef, propsRef],
+    [store, inputRef, propsRef],
   );
 
   const onKeyDown = React.useCallback(

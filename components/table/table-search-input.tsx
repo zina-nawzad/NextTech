@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Table } from "@tanstack/react-table";
 import { Input } from "@/components/ui/input";
 import { ChevronDown, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -12,16 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-
-export interface SearchFilterOption<TData> {
-  label: string;
-  value: keyof TData;
-}
-
-interface TableSearchInputProps<TData> {
-  table: Table<TData>;
-  options: SearchFilterOption<TData>[];
-}
+import { SearchFilterOption, TableSearchInputProps } from "@/type/table-type";
 
 export function TableSearchInput<TData>({
   table,
@@ -49,18 +39,18 @@ export function TableSearchInput<TData>({
   };
 
   return (
-    <div className="flex items-center border border-gray-200 rounded-md bg-transparent flex-1 w-full overflow-hidden">
+    <div className="flex items-center border border-primary/20 rounded-md bg-transparent flex-1 w-full overflow-hidden">
       <DropdownMenu>
         <DropdownMenuTrigger
           asChild
-          className="rounded-l-md rounded-r-none! m-0! w-28!"
+          className="rounded-l-md rounded-r-none! m-0! w-auto!"
         >
           <Button className="flex items-center justify-between m-0!">
             {selectedOption.label}
             <ChevronDown className="h-3! w-3!" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-48">
+        <DropdownMenuContent align="start" className="w-auto">
           {options.map((option) => (
             <DropdownMenuItem
               key={option.value as string}

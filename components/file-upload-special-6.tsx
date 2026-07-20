@@ -11,7 +11,7 @@ type Props = {
   maxFiles?: number;
 };
 
-const UploadMultipleImages = ({ value, onChange, maxFiles = 6 }: Props) => {
+const UploadMultipleImages = ({ value, onChange, maxFiles = 10 }: Props) => {
   const files = value ?? [];
   const isSingle = maxFiles === 1;
 
@@ -20,7 +20,7 @@ const UploadMultipleImages = ({ value, onChange, maxFiles = 6 }: Props) => {
   };
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full">
       <FileUpload
         value={files}
         onValueChange={onChange}
@@ -28,7 +28,7 @@ const UploadMultipleImages = ({ value, onChange, maxFiles = 6 }: Props) => {
         maxFiles={maxFiles}
         multiple={!isSingle}
       >
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-6 gap-2">
           {files.map((file, index) => (
             <div key={index} className="relative aspect-square group">
               <Image
@@ -52,7 +52,7 @@ const UploadMultipleImages = ({ value, onChange, maxFiles = 6 }: Props) => {
 
           {files.length < maxFiles && (
             <FileUploadTrigger asChild>
-              <button className="flex aspect-square items-center justify-center rounded-lg border-2 border-dashed hover:border-primary">
+              <button className="flex w-44 h-44 items-center justify-center rounded-lg border-2 border-dashed hover:border-primary">
                 <ImagePlus className="size-6 text-muted-foreground" />
               </button>
             </FileUploadTrigger>

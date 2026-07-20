@@ -34,15 +34,15 @@ export function DataTableViewOptions<TData>({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="lg">
-          <Settings2 />
-          {t("view")}
+        <Button variant="outline">
+          <Settings2 className="w-3! h-3!"/>
+          {t("toggleColumns")}
         </Button>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuLabel>{t("toggleColumns")}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
+        {/* <DropdownMenuLabel>{t("toggleColumns")}</DropdownMenuLabel>
+        <DropdownMenuSeparator /> */}
 
         {table
           .getAllLeafColumns()

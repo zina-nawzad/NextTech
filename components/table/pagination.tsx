@@ -1,4 +1,3 @@
-import { type Table } from "@tanstack/react-table";
 import {
   ChevronLeft,
   ChevronRight,
@@ -14,24 +13,21 @@ import {
 } from "../ui/select";
 import { Button } from "../ui/button";
 import { useTranslations } from "next-intl";
-
-interface DataTablePaginationProps<TData> {
-  table: Table<TData>;
-}
+import { DataTablePaginationProps } from "@/type/table-type";
 
 export function DataTablePagination<TData>({
   table,
 }: DataTablePaginationProps<TData>) {
   const t = useTranslations();
   return (
-    <div className="flex items-center justify-between px-2">
-      <div className="flex-1 text-sm text-muted-foreground">
+    <div className="flex items-center justify-between px-2 py-2!">
+      <div className="flex-1 text-xs font-light">
         {table.getFilteredSelectedRowModel().rows.length} {t("of")}{" "}
         {table.getFilteredRowModel().rows.length} {t("rowSelected")}
       </div>
-      <div className="flex items-center space-x-6 lg:space-x-8">
+      <div className="flex items-center space-x-4">
         <div className="flex items-center space-x-2">
-          <p className="text-sm font-medium">{t("rowsPerPage")}</p>
+          <p className="text-xs font-light">{t("rowsPerPage")}</p>
 
           <Select
             value={`${table.getState().pagination.pageSize}`}
@@ -43,7 +39,7 @@ export function DataTablePagination<TData>({
               <SelectValue placeholder={table.getState().pagination.pageSize} />
             </SelectTrigger>
             <SelectContent side="top">
-              {[10, 20, 25, 30, 40, 50].map((pageSize) => (
+              {[50, 100, 150, 200, 250, 300].map((pageSize) => (
                 <SelectItem key={pageSize} value={`${pageSize}`}>
                   {pageSize}
                 </SelectItem>
@@ -51,7 +47,7 @@ export function DataTablePagination<TData>({
             </SelectContent>
           </Select>
         </div>
-        <div className="flex w-25 items-center justify-center text-sm font-medium">
+        <div className="flex w-25 items-center justify-center text-xs font-light">
           {t("page")} {table.getState().pagination.pageIndex + 1} {t("of")}{" "}
           {table.getPageCount()}
         </div>

@@ -19,9 +19,14 @@ const Breadcrumbs = ({
         {items.map((item, index) => (
           <React.Fragment key={index}>
             <BreadcrumbItem>
-              {!!item.href && <Link href={item.href}> {t(item.label)}</Link>}
+              {!!item.href && (
+                <Link href={item.href} className="text-primary/60! ">
+                  {" "}
+                  {t(item.label)}
+                </Link>
+              )}
               {!item.href && (
-                <BreadcrumbPage className="text-lg font-semibold">
+                <BreadcrumbPage className="font-semibold text-lg">
                   {t(item.label)}
                 </BreadcrumbPage>
               )}
@@ -93,7 +98,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn("font-normal text-primary", className)}
+      className={cn("text-primary", className)}
       {...props}
     />
   );
